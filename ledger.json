@@ -1,0 +1,87 @@
+{
+ "updated": "2026-12-12T17:10:00Z",
+ "method": "Each call is logged with the live Polymarket Yes price when the issue goes out and is never edited after that. When a market resolves, the outcome is added. Scored calls are BUY and LEAN calls; NO EDGE and priced-in calls are logged but not scored. Return assumes a flat 1 unit stake at the logged price. Issue 001 was first priced from an older snapshot; its entry prices were re-based once, to the first live pull at 17:10 UTC, before any market settled. From issue 002, every call also logs Crowd Signal's own probability that the market resolves Yes ('model'). Those calls get a Brier score, compared with the Brier score of the market price at the same moment. Issue 001 went out before model probabilities were logged, so it is scored on hit rate and return only; no probability has been added to it after the fact.",
+ "calls": [
+  {
+   "id": "001-1",
+   "issue": "001",
+   "date": "2026-12-12",
+   "market": "US-Iran effective ceasefire continues through 15 Dec",
+   "call": "BUY NO",
+   "yes": 86.5,
+   "conviction": "Moderate",
+   "resolves": "2026-12-15",
+   "outcome": null,
+   "key": "Launches doubled; suspected US strike at Jask",
+   "model": null,
+   "mark": null
+  },
+  {
+   "id": "001-2",
+   "issue": "001",
+   "date": "2026-12-12",
+   "market": "Israel military action against Lebanon on 12 Dec",
+   "call": "BUY YES",
+   "yes": 94.6,
+   "conviction": "High",
+   "resolves": "2026-12-12",
+   "outcome": null,
+   "key": "Air and drone strike reports 3 to 28; snapshot had 50%",
+   "model": null,
+   "mark": null
+  },
+  {
+   "id": "001-3",
+   "issue": "001",
+   "date": "2026-12-12",
+   "market": "Iran full airspace closure by 15 Dec",
+   "call": "LEAN NO",
+   "yes": 53,
+   "conviction": "Low",
+   "resolves": "2026-12-15",
+   "outcome": null,
+   "key": "No closure reports; activity confined to south-west",
+   "model": null,
+   "mark": null
+  },
+  {
+   "id": "001-4",
+   "issue": "001",
+   "date": "2026-12-12",
+   "market": "Russia targets Kyiv on 12 Dec",
+   "call": "NO EDGE",
+   "yes": 45.5,
+   "conviction": "Low",
+   "resolves": "2026-12-12",
+   "outcome": null,
+   "key": "Drones transiting, no impacts in the city",
+   "model": null,
+   "mark": null
+  },
+  {
+   "id": "001-5",
+   "issue": "001",
+   "date": "2026-12-12",
+   "market": "Israel military action against Lebanon on 13 Dec",
+   "call": "BUY YES",
+   "yes": 59.5,
+   "conviction": "Moderate",
+   "resolves": "2026-12-13",
+   "outcome": null,
+   "key": "Strike tempo restarted; 12 Dec line at 94.6%",
+   "model": null,
+   "mark": null
+  }
+ ],
+ "pot": {
+  "start": 10000,
+  "currency": "GBP",
+  "stake": {
+   "BUY": 200,
+   "LEAN": 100
+  },
+  "slip": 1,
+  "started": "2026-12-12",
+  "note": "Notional paper pot. Stakes are fixed by call type and set before any call settles; they are never changed for past calls."
+ }
+}
