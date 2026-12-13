@@ -187,6 +187,13 @@ section{padding:40px 0;border-top:1px solid var(--b1)}
    <div class="kp"><div class="v" id="b4">&nbsp;</div><div class="l">Calls with a model probability, settled</div></div>
   </div>
   <p class="howscore">Brier score: the squared gap between the probability given and what happened (0 is perfect, lower is better). Every call with a model probability is scored, No Edge calls included, against the Polymarket price at the moment it was logged. Positive skill means Crowd Signal beat the market price; 0% means no better than the market.</p>
+  <div class="kpis bri">
+   <div class="kp"><div class="v" id="c1">&nbsp;</div><div class="l">Closing line value, average move to our side</div></div>
+   <div class="kp"><div class="v" id="c2">&nbsp;</div><div class="l">Calls the price moved towards</div></div>
+   <div class="kp"><div class="v" id="c3">&nbsp;</div><div class="l">Tradeable at logging (bid and ask 10 points apart or less)</div></div>
+   <div class="kp"><div class="v" id="c4">&nbsp;</div><div class="l">Skill range, 90% (calls grouped by day)</div></div>
+  </div>
+  <p class="howscore">Closing line value: how far the Polymarket price moved towards our call between logging and the last price before the market's end date, in points. It counts Buy and Lean calls once their day has passed. Tradeable: calls whose bid and ask were 10 points apart or less when logged; recorded from issue 004. Skill range: the spread of skill against the market when settled calls are resampled by day, so related calls on the same day count together; shown from 10 settled calls.</p>
   <div class="ledger" id="ledger"><div class="lr hd"><span>Date</span><span>Market</span><span>Call</span><span>Yes at call</span><span>Why</span><span>Result</span></div></div>
   <p class="howscore" id="howscore"></p>
   <h3 class="h3pot">paper pot<span class="dot"></span></h3>
@@ -334,6 +341,21 @@ fetch('ledger.json').then(r=>r.json()).then(d=>{
  const sk=kb>0?Math.round(100*(1-mb/kb)):0;
  document.getElementById('b3').textContent=bs.length?(sk>=0?'+':'')+sk+'%':'pending';
  document.getElementById('b4').textContent=bs.length+' of '+d.calls.filter(c=>c.model!=null).length;
+ {const upd=(d.updated||'').slice(0,10);
+  const cl=scored.filter(c=>c.close!=null&&c.yes!=null&&c.resolves<upd);
+  const mv=c=>c.call.includes('YES')?c.close-c.yes:c.yes-c.close;
+  const avg=cl.reduce((a,c)=>a+mv(c),0)/(cl.length||1);
+  document.getElementById('c1').textContent=cl.length?(avg>=0?'+':'')+avg.toFixed(1)+' pts':'pending';
+  document.getElementById('c1').nextElementSibling.textContent='Closing line value, average move to our side ('+cl.length+' call'+(cl.length===1?'':'s')+')';
+  document.getElementById('c2').textContent=cl.length?cl.filter(c=>mv(c)>0).length+' of '+cl.length:'pending';
+  const tr=scored.filter(c=>c.bid!=null&&c.ask!=null);
+  document.getElementById('c3').textContent=tr.length?tr.filter(c=>c.ask-c.bid<=10).length+' of '+tr.length:'from issue 004';
+  const days=[...new Set(bs.map(c=>c.resolves))];
+  if(bs.length>=10&&days.length>=3){let s=12345;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const out=[];
+   for(let i=0;i<2000;i++){let m=0,k=0;for(let j=0;j<days.length;j++){const dy=days[Math.floor(rnd()*days.length)];bs.filter(c=>c.resolves===dy).forEach(c=>{m+=br(c.model,c);k+=br(c.yes,c)})}out.push(k>0?100*(1-m/k):0)}
+   out.sort((x,y)=>x-y);const lo=Math.round(out[100]),hi=Math.round(out[1899]);
+   document.getElementById('c4').textContent=(lo>=0?'+':'')+lo+'% to '+(hi>=0?'+':'')+hi+'%';}
+  else document.getElementById('c4').textContent='from 10 settled';}
  const ld=document.getElementById('ledger');
  ld.insertAdjacentHTML('beforeend',d.calls.slice().reverse().map(c=>{
   const sc=/^(BUY|LEAN)/.test(c.call);
