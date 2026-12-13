@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T17:10:00Z",
+ "updated": "2026-12-13T12:37:00Z",
  "method": "Each call is logged with the live Polymarket Yes price when the issue goes out and is never edited after that. When a market resolves, the outcome is added. Scored calls are BUY and LEAN calls; NO EDGE and priced-in calls are logged but not scored. Return assumes a flat 1 unit stake at the logged price. Issue 001 was first priced from an older snapshot; its entry prices were re-based once, to the first live pull at 17:10 UTC, before any market settled. From issue 002, every call also logs Crowd Signal's own probability that the market resolves Yes ('model'). Those calls get a Brier score, compared with the Brier score of the market price at the same moment. Issue 001 went out before model probabilities were logged, so it is scored on hit rate and return only; no probability has been added to it after the fact.",
  "calls": [
   {
@@ -14,7 +14,7 @@
    "outcome": null,
    "key": "Launches doubled; suspected US strike at Jask",
    "model": null,
-   "mark": null,
+   "mark": 87.0,
    "pm": "us-iran-effective-ceasefire-continues-throughptptpt-20261130"
   },
   {
@@ -29,7 +29,7 @@
    "outcome": null,
    "key": "Air and drone strike reports 3 to 28; snapshot had 50%",
    "model": null,
-   "mark": null,
+   "mark": 97.0,
    "pm": "israel-military-action-against-lebanon-on-december-2026"
   },
   {
@@ -44,7 +44,7 @@
    "outcome": null,
    "key": "No closure reports; activity confined to south-west",
    "model": null,
-   "mark": null,
+   "mark": 37.2,
    "pm": "iran-full-airspace-closure-byptptpt-20260625195253028"
   },
   {
@@ -59,7 +59,7 @@
    "outcome": null,
    "key": "Drones transiting, no impacts in the city",
    "model": null,
-   "mark": null,
+   "mark": 39.0,
    "pm": "will-russia-target-kyiv-on-december-2026"
   },
   {
@@ -74,8 +74,72 @@
    "outcome": null,
    "key": "Strike tempo restarted; 12 Dec line at 94.6%",
    "model": null,
-   "mark": null,
+   "mark": 92.0,
    "pm": "israel-military-action-against-lebanon-on-december-2026"
+  },
+  {
+   "id": "002-1",
+   "issue": "002",
+   "date": "2026-12-13",
+   "ts": "2026-12-13T06:09:00Z",
+   "market": "Israel military action against Lebanon on 14 Dec",
+   "call": "NO EDGE",
+   "yes": 66.5,
+   "conviction": "Low",
+   "resolves": "2026-12-14",
+   "outcome": null,
+   "key": "Strikes most days; market already prices it",
+   "model": 65,
+   "mark": 61.0,
+   "pm": "israel-military-action-against-lebanon-on-december-2026"
+  },
+  {
+   "id": "002-2",
+   "issue": "002",
+   "date": "2026-12-13",
+   "ts": "2026-12-13T06:09:00Z",
+   "market": "Iran full airspace closure by 31 Dec",
+   "call": "LEAN NO",
+   "yes": 41.5,
+   "conviction": "Low",
+   "resolves": "2026-12-31",
+   "outcome": null,
+   "key": "No closure, NOTAM or Tehran reports; fighting stays south-west",
+   "model": 30,
+   "mark": 38.5,
+   "pm": "iran-full-airspace-closure-byptptpt-20260625195253028"
+  },
+  {
+   "id": "002-3",
+   "issue": "002",
+   "date": "2026-12-13",
+   "ts": "2026-12-13T06:09:00Z",
+   "market": "Russia targets Kyiv on 13 Dec",
+   "call": "LEAN NO",
+   "yes": 65,
+   "conviction": "Low",
+   "resolves": "2026-12-13",
+   "outcome": null,
+   "key": "Drones transit west; no city impacts since 10 Dec",
+   "model": 55,
+   "mark": 33.0,
+   "pm": "will-russia-target-kyiv-on-december-2026"
+  },
+  {
+   "id": "003-1",
+   "issue": "003",
+   "date": "2026-12-13",
+   "ts": "2026-12-13T12:37:00Z",
+   "market": "Russia targets Kyiv on 14 Dec",
+   "call": "LEAN NO",
+   "yes": 74.0,
+   "conviction": "Low",
+   "resolves": "2026-12-14",
+   "outcome": null,
+   "key": "No city impacts since 10 Dec; drones transit west",
+   "model": 60,
+   "mark": 74.0,
+   "pm": "will-russia-target-kyiv-on-december-2026"
   }
  ],
  "pot": {
