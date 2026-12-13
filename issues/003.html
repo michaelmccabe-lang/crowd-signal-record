@@ -81,7 +81,7 @@ section{padding:40px 0;border-top:1px solid var(--b1)}
 <section id="board">
  <div class="wrap">
   <h2 class="h2">today's board<span class="dot"></span></h2>
-  <p class="intro">Each market is scored from the indicators below it. The diamond sits where the evidence points: left for Buy No, right for Buy Yes, centre for no edge.</p>
+  <p class="intro">For each market: <b style="color:#fff">Polymarket</b> is the market's price for Yes, <b style="color:var(--acc)">Us</b> is Crowd Signal's own probability, and the gap is where we differ. The diamond sits where the evidence points: left for Buy No, right for Buy Yes, centre for no edge. Each market card below says why we differ.</p>
   <div class="board" id="brd"></div>
  </div>
 </section>
@@ -116,6 +116,14 @@ section{padding:40px 0;border-top:1px solid var(--b1)}
 .mh h3{font-size:21px;line-height:1.2}.mh .sub{font:500 12px var(--mono);color:var(--ink3);margin-top:6px}
 .mh .why{grid-column:1/-1;font-size:15px;color:var(--ink2);margin:0}
 .mh .why b{color:#fff;font-weight:600}
+.gap{grid-column:1/-1;background:var(--inset);border:1px solid var(--b2);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.gap .gr{display:grid;grid-template-columns:118px minmax(0,1fr) 48px;gap:10px;align-items:center;font:500 12px var(--mono);color:var(--ink2)}
+.gap .tr{position:relative;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.gap .fl{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.gap .v{text-align:right;color:#fff;font-weight:600}
+.gap .gl{font-size:14px;color:var(--ink2);margin:2px 0 0}.gap .gl b{color:#fff;font-weight:600}
+.gap .gw{font-size:14px;color:var(--ink2);margin:0}.gap .gw span{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-right:6px}
+@media(max-width:760px){.gap .gr{grid-template-columns:96px minmax(0,1fr) 44px}}
 .sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:760px){.sides{grid-template-columns:minmax(0,1fr)}}
 .side{padding:14px 18px 18px}
@@ -249,7 +257,7 @@ footer img{height:22px;mix-blend-mode:lighten;margin-top:10px}
 <script>
 {
 const M=[
- {id:'usiran',pm:'us-iran-effective-ceasefire-continues-throughptptpt-20261130',q:'US-Iran effective ceasefire continues through 15 Dec',sub:'Polymarket, $1.28M volume; 13 Dec line 96.75%, 18 Dec 78%',price:87,model:75,lean:'no',pos:24,call:'BUY NO',conv:'Moderate conviction, logged 12 Dec at 86.5%',chg:'Held: mines and anti-ship fire',edge:1,
+ {id:'usiran',diff:'Iran says tankers hit mines and our reporters logged launches all morning; the market treats this as noise, we think a breach before 15 Dec is more likely than 13%.',pm:'us-iran-effective-ceasefire-continues-throughptptpt-20261130',q:'US-Iran effective ceasefire continues through 15 Dec',sub:'Polymarket, $1.28M volume; 13 Dec line 96.75%, 18 Dec 78%',price:87,model:75,lean:'no',pos:24,call:'BUY NO',conv:'Moderate conviction, logged 12 Dec at 86.5%',chg:'Held: mines and anti-ship fire',edge:1,
   why:'Iran’s Guard says <b>three tankers struck mines</b> in the Strait overnight, and a vessel was targeted this morning with its crew lifted off by helicopter. Launches from Jask and Qeshm ran all morning. The 15 Dec line still sits at 87%. We hold the Buy No logged on 12 Dec; no new call on this line. Our reporters have not seen a US-attributed strike on Iran since the suspected Jask strike on 10 Dec, which is why conviction stays moderate.',
   yes:[
    ['fire','No US-attributed strike for 48 hours','No report attributes a strike on Iran to the US in the last 24 hours, against one the day before.',[]],
@@ -260,7 +268,7 @@ const M=[
    ['build','US forces engaging near Iran','US unmanned boats reported near the Strait and the Gulf of Oman; fighter jets over Jask and Qeshm. No strike attributed.',[['CT 140506','https://t.me/nabaamele/52937'],['CT 140673','https://t.me/shin_persian/13902']]],
    ['fire','Shipping hit in the Strait','Guard says three tankers hit mines; a second vessel targeted and its crew evacuated. Independent check: CENTCOM had not commented and UKMTO had not confirmed the mine strikes at publication.',[['CT 140475','https://t.me/me_observer_TG/1146826'],['CT 140618','https://x.com/joumanakhoury_/status/2132071207159619675?a=uSPhQgo1ihU-2FaI-Ug&s=20']]]],
   flip:'<b>Flips to no edge</b> if the market’s rules count only direct US-Iran strikes and 15 Dec passes without one. <b>Gets stronger</b> on any US strike on Iran or US-flagged ship hit.'},
- {id:'leb13',pm:'israel-military-action-against-lebanon-on-december-2026',q:'Israel military action against Lebanon on 13 Dec',sub:'Polymarket daily market, $60K volume; bid 86, ask 98, a soft price; 12 Dec line 97%, awaiting resolution',price:92,model:95,lean:'yes',pos:72,call:'BUY YES',conv:'Moderate conviction, logged 12 Dec at 59.5%',chg:'Firing: drone strikes this morning',edge:1,
+ {id:'leb13',diff:'Three drone strikes were reported this morning; the market has caught up with us since we logged the call at 59.5%, so the gap is now small.',pm:'israel-military-action-against-lebanon-on-december-2026',q:'Israel military action against Lebanon on 13 Dec',sub:'Polymarket daily market, $60K volume; bid 86, ask 98, a soft price; 12 Dec line 97%, awaiting resolution',price:92,model:95,lean:'yes',pos:72,call:'BUY YES',conv:'Moderate conviction, logged 12 Dec at 59.5%',chg:'Firing: drone strikes this morning',edge:1,
   why:'Drones struck <b>Wadi Zibqin three times this morning</b>, at 07:33, 08:52 and 10:00 UTC, one exploding over a bulldozer, with artillery across the south. Our Buy Yes was logged at 59.5%; the line now trades at 92%. We hold it to resolution.',
   yes:[
    ['fire','Israeli air or drone strikes in Lebanon','Three drone strike reports from Wadi Zibqin on 13 Dec.',[['CT 140462','https://t.me/bintjbeilnews/203375'],['CT 140530','https://t.me/RNN_Alerts/75261'],['CT 140625','https://t.me/RNN_Alerts/75271']]],
@@ -270,7 +278,7 @@ const M=[
    ['build','24 hours with no air or drone strike','Air and drone strike reports down from 31 to 5, but the 5 include strikes today.',[]],
    ['quiet','Announced pause or truce','None reported.',[]]],
   flip:'<b>Nothing left to flip it</b> unless the market rules out drone strikes; strikes on 13 Dec are already reported.'},
- {id:'leb14',pm:'israel-military-action-against-lebanon-on-december-2026',q:'Israel military action against Lebanon on 14 Dec',sub:'Same event; 15 Dec line 75.5% (wide spread)',price:61,model:72,lean:'lyes',pos:62,call:'LEAN YES',conv:'Today’s read; the record keeps the No Edge logged in issue 002 at 66.5%',chg:'Moved from No Edge',edge:0,
+ {id:'leb14',diff:'Strikes landed on each of the last two days and Israeli media report reinforcements in the south; 61% looks low for a run of strike days.',pm:'israel-military-action-against-lebanon-on-december-2026',q:'Israel military action against Lebanon on 14 Dec',sub:'Same event; 15 Dec line 75.5% (wide spread)',price:61,model:72,lean:'lyes',pos:62,call:'LEAN YES',conv:'Today’s read; the record keeps the No Edge logged in issue 002 at 66.5%',chg:'Moved from No Edge',edge:0,
   why:'Drone strikes landed on <b>12 and 13 Dec</b>, Israeli drone flights over Beirut resumed after a weather pause, and Israeli media say the army is <b>reinforcing positions in the south</b>. The line fell from 66.5% to 61%. Our read is now a Lean Yes at 72%, but one call per market line goes in the record, so the No Edge from issue 002 stays the scored entry.',
   yes:[
    ['fire','Israeli air or drone strikes in Lebanon','Strikes on two days running.',[['CT 140177','https://t.me/me_observer_TG/1146714'],['CT 140530','https://t.me/RNN_Alerts/75261']]],
@@ -280,7 +288,7 @@ const M=[
    ['build','Strike tempo falling','Air and drone strike reports down from 31 to 5.',[]],
    ['quiet','Announced pause or truce','None reported.',[]]],
   flip:'<b>Back to no edge</b> if 13 Dec ends with no further strikes after the morning, or the line rises above 67%.'},
- {id:'airspace',pm:'iran-full-airspace-closure-byptptpt-20260625195253028',q:'Iran full airspace closure by 31 Dec',sub:'Polymarket, $13.8M volume; 15 Dec line 37.2% (our Lean No from 53% is open)',price:38.5,model:30,lean:'lno',pos:36,call:'LEAN NO',conv:'Low conviction, logged 13 Dec at 41.5%',chg:'Held: no closure reports',edge:0,
+ {id:'airspace',diff:'No NOTAM, airline suspension or closure report, and the fighting stays on the southern coast, so we put a full closure lower than the market does.',pm:'iran-full-airspace-closure-byptptpt-20260625195253028',q:'Iran full airspace closure by 31 Dec',sub:'Polymarket, $13.8M volume; 15 Dec line 37.2% (our Lean No from 53% is open)',price:38.5,model:30,lean:'lno',pos:36,call:'LEAN NO',conv:'Low conviction, logged 13 Dec at 41.5%',chg:'Held: no closure reports',edge:0,
   why:'Still <b>no NOTAM, no airline suspension and no closure report</b>. Fighter jets over Jask and a SAM launch on Qeshm keep the fighting on the southern coast. The one Tehran-area report is the Guard <b>destroying unexploded enemy munitions</b> in Pakdasht. The 15 Dec and 31 Dec lines trade almost level, which is odd; check the rules before reading much into either.',
   yes:[
    ['quiet','Reports of closure, NOTAMs or airports shutting','Zero closure, NOTAM or flight reports in 24 hours.',[]],
@@ -290,7 +298,7 @@ const M=[
    ['fire','Activity confined to the coast and south-west','Launches from Jask, Qeshm and Omidiyeh only.',[['CT 140419','https://x.com/hey_itsmyturn/status/2132000628297613572?s=19'],['CT 140448','https://x.com/hey_itsmyturn/status/2132015295854268719?s=20']]],
    ['fire','Nothing over Tehran or central Iran','No air defence or strike reports from the capital.',[]]],
   flip:'<b>Flips to Buy Yes</b> the moment reporters file NOTAMs, airline suspensions or air defence over Tehran.'},
- {id:'kyiv13',pm:'will-russia-target-kyiv-on-december-2026',q:'Russia targets Kyiv on 13 Dec',sub:'Polymarket daily market, $25K volume; bid 8, ask 58, a very soft price; 12 Dec line 39%, awaiting resolution',price:33,model:25,lean:'lno',pos:38,call:'LEAN NO',conv:'Low conviction, logged 13 Dec at 65%',chg:'Price fell 65% to 33%',edge:0,
+ {id:'kyiv13',diff:'No impact in the city since 10 Dec and the drones keep passing west; we think the market still gives the day too much chance.',pm:'will-russia-target-kyiv-on-december-2026',q:'Russia targets Kyiv on 13 Dec',sub:'Polymarket daily market, $25K volume; bid 8, ask 58, a very soft price; 12 Dec line 39%, awaiting resolution',price:33,model:25,lean:'lno',pos:38,call:'LEAN NO',conv:'Low conviction, logged 13 Dec at 65%',chg:'Price fell 65% to 33%',edge:0,
   why:'Our Lean No was logged at 65%; the line now trades at 33%. Drones crossed the region again overnight and one left it this morning <b>heading for Zhytomyr</b>. Still <b>no impact in the city</b> since 10 Dec. The night of 13 to 14 Dec, Kyiv time, is the remaining risk.',
   yes:[
    ['build','Drones or missiles over Kyiv region','Jet drone north of Kyiv at 03:44 UTC; another left the region at 08:06 UTC.',[['CT 140364','https://t.me/kpszsu/104661'],['CT 140499','https://t.me/kpszsu/104704']]],
@@ -300,7 +308,7 @@ const M=[
    ['fire','Traffic transiting, not targeting the city','Tracks run west towards Zhytomyr.',[['CT 140499','https://t.me/kpszsu/104704'],['CT 139938','https://t.me/kpszsu/104453']]],
    ['fire','Quiet daylight hours','No impacts through the morning of 13 Dec.',[]]],
   flip:'<b>Flips to Buy Yes</b> on any impact or debris fall in the city before the day ends.'},
- {id:'kyiv14',pm:'will-russia-target-kyiv-on-december-2026',q:'Russia targets Kyiv on 14 Dec',sub:'Same event; 15 Dec line 76.5%',price:74,model:60,lean:'lno',pos:38,call:'LEAN NO',conv:'Low conviction, new today',chg:'New call',edge:1,
+ {id:'kyiv14',diff:'The market prices 14 Dec like an ordinary day; our reporters have seen no impact in Kyiv for three days, with drones passing west.',pm:'will-russia-target-kyiv-on-december-2026',q:'Russia targets Kyiv on 14 Dec',sub:'Same event; 15 Dec line 76.5%',price:74,model:60,lean:'lno',pos:38,call:'LEAN NO',conv:'Low conviction, new today',chg:'New call',edge:1,
   why:'The market prices 14 Dec like an ordinary day, around 75%. Our reporters have logged <b>no impact in Kyiv for three days</b>, and the drones they track are <b>passing west</b>, not turning on the city. Russian tactical aviation picked up in the south-east, not near Kyiv. A long pause can end in a large strike, which keeps conviction low.',
   yes:[
    ['build','Drones or missiles over Kyiv region','Daily jet drone tracks across the north of the region.',[['CT 140364','https://t.me/kpszsu/104661']]],
@@ -321,9 +329,11 @@ const PM=slug=>'https://polymarket.com/event/'+slug;
 const pmA=(slug,txt)=>slug?`<a class="pmlink" href="${PM(slug)}" target="_blank" rel="noopener noreferrer">${txt||'View on Polymarket'} <span aria-hidden="true">↗</span></a>`:'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lk=a=>a.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(', ');
-document.getElementById('brd').innerHTML=M.map(m=>`<a class="brow" href="#${m.id}" style="border-bottom:1px solid var(--b1);color:inherit"><div class="q">${esc(m.q)}<small>${esc(m.conv)}</small></div><div class="price">${m.price==null?'n/a':m.price+'%'}<small>Yes price</small>${m.model!=null?'<small style="color:var(--acc)">Model '+m.model+'%</small>':''}</div><div class="mcol"><div class="meter"><i style="left:${m.pos}%"></i></div><div class="ml"><span>Buy No</span><span>Buy Yes</span></div></div><div class="ccol"><div class="call ${m.lean}">${m.call}</div><div class="chg">${esc(m.chg)}</div></div></a>`).join('')+P.map(p=>`<div class="brow" style="opacity:.75"><div class="q">${esc(p[0])}<small>Agrees with the market</small></div><div class="price">${esc(p[1])}<small>Yes price</small></div><div class="mcol"><span style="font-size:13px;color:var(--ink2)">${esc(p[3])} ${lk(p[4])}</span>${pmA(p[5],'Polymarket')}</div><div class="ccol"><div class="call none">${esc(p[2])}</div></div></div>`).join('');
+document.getElementById('brd').innerHTML=M.map(m=>`<a class="brow" href="#${m.id}" style="border-bottom:1px solid var(--b1);color:inherit"><div class="q">${esc(m.q)}<small>${esc(m.conv)}</small></div><div class="price">${m.price==null?'n/a':m.price+'%'}<small>Polymarket</small>${m.model!=null?'<small style="color:var(--acc)">Us '+m.model+'%</small><small>'+(Math.abs(m.model-m.price)<=5?'No real gap':'Gap '+(m.model>m.price?'+':'-')+Math.round(Math.abs(m.model-m.price))+' pts')+'</small>':''}</div><div class="mcol"><div class="meter"><i style="left:${m.pos}%"></i></div><div class="ml"><span>Buy No</span><span>Buy Yes</span></div></div><div class="ccol"><div class="call ${m.lean}">${m.call}</div><div class="chg">${esc(m.chg)}</div></div></a>`).join('')+P.map(p=>`<div class="brow" style="opacity:.75"><div class="q">${esc(p[0])}<small>Agrees with the market</small></div><div class="price">${esc(p[1])}<small>Yes price</small></div><div class="mcol"><span style="font-size:13px;color:var(--ink2)">${esc(p[3])} ${lk(p[4])}</span>${pmA(p[5],'Polymarket')}</div><div class="ccol"><div class="call none">${esc(p[2])}</div></div></div>`).join('');
+const gapTxt=m=>{const d=Math.round((m.model-m.price)*10)/10,ad=Math.abs(d);return ad<=5?`<b>Within ${ad} point${ad===1?'':'s'} of the market</b>: no gap worth a call at today's price.`:`We put Yes <b>${ad} points ${d<0?'lower':'higher'}</b> than the market does.`};
+const gapBox=m=>m.price==null||m.model==null?'':`<div class="gap"><div class="gr"><span>Polymarket</span><span class="tr"><span class="fl" style="width:${m.price}%;background:var(--ink3)"></span></span><span class="v">${m.price}%</span></div><div class="gr"><span>Crowd Signal</span><span class="tr"><span class="fl" style="width:${m.model}%;background:var(--acc)"></span></span><span class="v">${m.model}%</span></div><p class="gl">Chance of Yes. ${gapTxt(m)}</p>${m.diff?`<p class="gw"><span>Why we differ</span>${esc(m.diff)}</p>`:''}</div>`;
 const side=(rows,y)=>rows.map(r=>`<div class="ind"><span class="st ${r[0]}${y&&r[0]==='fire'?' y':''}">${L[r[0]]}</span><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span>${r[3].length?' '+lk(r[3]):''}</div></div>`).join('');
-document.getElementById('mcs').innerHTML=M.map(m=>`<article class="mc${m.edge?' edge':''}" id="${m.id}"><div class="mh"><div><h3>${esc(m.q)}</h3><div class="sub">${esc(m.sub)}${m.price!=null?' · Yes '+m.price+'%':''}${m.model!=null?' · Crowd Signal model '+m.model+'%':''}</div>${pmA(m.pm,'Open this market on Polymarket')}</div><div class="call ${m.lean}">${m.call}</div><p class="why">${m.why}</p></div><div class="sides"><div class="side"><div class="sh yes"><i style="background:var(--yes)"></i>Buy Yes indicators</div>${side(m.yes,1)}</div><div class="side"><div class="sh no"><i style="background:var(--no)"></i>Buy No indicators</div>${side(m.no,0)}</div></div><div class="flip">${m.flip}</div></article>`).join('');
+document.getElementById('mcs').innerHTML=M.map(m=>`<article class="mc${m.edge?' edge':''}" id="${m.id}"><div class="mh"><div><h3>${esc(m.q)}</h3><div class="sub">${esc(m.sub)}${m.price!=null?' · Yes '+m.price+'%':''}${m.model!=null?' · Crowd Signal model '+m.model+'%':''}</div>${pmA(m.pm,'Open this market on Polymarket')}</div><div class="call ${m.lean}">${m.call}</div>${gapBox(m)}<p class="why">${m.why}</p></div><div class="sides"><div class="side"><div class="sh yes"><i style="background:var(--yes)"></i>Buy Yes indicators</div>${side(m.yes,1)}</div><div class="side"><div class="sh no"><i style="background:var(--no)"></i>Buy No indicators</div>${side(m.no,0)}</div></div><div class="flip">${m.flip}</div></article>`).join('');
 fetch('ledger.json').then(r=>r.json()).then(d=>{
  const cls=c=>c.startsWith('BUY YES')?'yes':c.startsWith('BUY NO')?'no':c.startsWith('LEAN')?'lno':'none';
  const scored=d.calls.filter(c=>/^(BUY|LEAN)/.test(c.call));
