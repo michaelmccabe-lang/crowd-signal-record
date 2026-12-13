@@ -16,7 +16,7 @@ Crowd Signal is a Crowd Threat product. It sets Crowd Threat's crowdsourced thre
 - **Brier score against the market**: each call's probability is scored against what happened and compared with the market price at the same moment. Positive skill means the data beat the price.
 - **Paper pot**: a notional £10,000 pot that stakes £200 on each Buy call and £100 on each Lean call at the logged price plus 1 cent. No money is traded.
 
-The live record is at https://www.crowdthreat.com/crowd_signal/record
+The live record is at https://claude.ai/artifact/WAdgZSjnnC9Q9x3zfrNMcJ
 
 ## Notice
 
