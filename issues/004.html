@@ -63,13 +63,182 @@ section{padding:40px 0;border-top:1px solid var(--b1)}
 .secnav a .ar{opacity:.7;margin-left:5px}
 section,#pot{scroll-margin-top:64px}
 </style>
-<nav class="secnav" aria-label="Sections"><div class="wrap" id="secnav"><span class="nl">Jump to</span><a href="#board">Today&rsquo;s board</a><a href="#movers">Indicator movers</a><a href="#markets">Indicators</a><a class="rec" href="#record">Track record<span class="ar" aria-hidden="true">&darr;</span></a><a href="#pot">Paper pot</a><a href="#method">How to read this</a></div></nav>
+<nav class="secnav" aria-label="Sections"><div class="wrap" id="secnav"><span class="nl">Jump to</span><a href="#test">How the test works</a><a href="#board">Today&rsquo;s board</a><a href="#movers">Indicator movers</a><a href="#markets">Indicators</a><a class="rec" href="#record">Track record<span class="ar" aria-hidden="true">&darr;</span></a><a href="#pot">Paper pot</a><a href="#method">How to read this</a></div></nav>
 <script>
 {const n=document.getElementById('secnav'),first=n.querySelector('a');
  [['evening','Evening update'],['alerts','Alerts']].forEach(([id,t])=>{if(document.getElementById(id)){const a=document.createElement('a');a.href='#'+id;a.textContent=t;n.insertBefore(a,first)}});
  const links=[...n.querySelectorAll('a')];
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});
   window.addEventListener('DOMContentLoaded',()=>links.forEach(l=>{const t=document.querySelector(l.getAttribute('href'));if(t)io.observe(t)}));}}
+</script>
+
+<style>
+#test{padding:36px 0 40px;background:linear-gradient(180deg,rgba(107,159,228,.07),transparent 70%)}
+.tw-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.tw-ctl{display:flex;align-items:center;gap:10px}
+.tw-btn{width:42px;height:42px;border-radius:8px;border:1px solid var(--b2);background:var(--bg2);color:var(--ink);font:600 18px/1 var(--mono);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .15s,background .15s}
+.tw-btn:hover{border-color:var(--acc);background:rgba(107,159,228,.12)}.tw-btn:disabled{opacity:.35;cursor:default;border-color:var(--b2);background:var(--bg2)}
+.tw-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tw-count{font:500 12px var(--mono);color:var(--ink3);min-width:52px;text-align:center}
+.tw-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:18px;scrollbar-width:none;outline:none}
+.tw-track::-webkit-scrollbar{display:none}
+.tw-slide{scroll-snap-align:start;background:var(--bg2);border:1px solid var(--b2);border-radius:10px;padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.tw-ey{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0}
+.tw-slide h3{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0}
+.tw-p{color:var(--ink2);font-size:15.5px;line-height:1.6;margin:0;max-width:78ch}.tw-p b{color:#fff;font-weight:600}
+.tw-grid{display:grid;gap:10px;grid-template-columns:repeat(var(--c,3),minmax(0,1fr))}
+@media(max-width:760px){.tw-grid{grid-template-columns:minmax(0,1fr)}.tw-slide{padding:20px}}
+.tw-box{background:var(--inset);border:1px solid var(--b1);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tw-box .k{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.tw-box .n{font:600 22px/1 var(--mono);color:var(--acc)}
+.tw-box .t{font-size:14px;line-height:1.5;color:var(--ink2)}.tw-box .t b{color:#fff;font-weight:600}
+.tw-box .call{align-self:flex-start}
+.tw-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tw-chip{font:500 12px var(--mono);padding:7px 11px;border:1px solid var(--b2);border-radius:999px;color:var(--ink2)}
+.tw-go{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font:600 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:10px 14px;border-radius:6px;background:var(--acc);color:#06101f;border:0}
+.tw-go:hover{background:#8DB5EC;color:#06101f}
+.tw-dots{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.tw-dot{width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--b2);border:0;padding:0;cursor:pointer;transition:background .2s}
+.tw-dot.on{background:var(--red)}
+.tw-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tw-tbl td{padding:9px 10px;border-top:1px solid var(--b1);color:var(--ink2);vertical-align:top}.tw-tbl tr:first-child td{border-top:0}
+.tw-tbl td:first-child{color:#fff;font-weight:600;width:42%}
+</style>
+<section id="test" aria-roledescription="carousel" aria-label="How the test works">
+ <div class="wrap">
+  <div class="tw-top">
+   <div><p class="nano">Free trial period</p><h2 class="h2" style="margin-top:6px">how the test works<span class="dot"></span></h2></div>
+   <div class="tw-ctl"><button class="tw-btn" id="twPrev" aria-label="Previous">&larr;</button><span class="tw-count" id="twCount">1 / 10</span><button class="tw-btn" id="twNext" aria-label="Next">&rarr;</button></div>
+  </div>
+  <div class="tw-track" id="twTrack" tabindex="0">
+
+   <article class="tw-slide" aria-label="1 of 10">
+    <p class="tw-ey">1 &middot; The test</p>
+    <h3>Does crowd data see it before the market does?<span class="dot"></span></h3>
+    <p class="tw-p">Crowd Signal sets <b>Crowd Threat&rsquo;s crowd-sourced threat reports</b> (missile launches, drone strikes, ships hit) against <b>live Polymarket prices</b> on the same events. During this free trial every call is published as a <b>model call, not trading advice</b>, logged at the price of the moment and scored in public, right or wrong.</p>
+    <div class="tw-chips"><span class="tw-chip">Started 12 Dec 2026</span><span class="tw-chip">Every call logged and scored</span><span class="tw-chip">Misses posted as plainly as wins</span></div>
+    <p class="tw-p" style="font-size:14px">Use the arrows, or swipe, to see exactly how it works, what we track and how every call is scored.</p>
+    <a class="tw-go" href="#board" style="margin-top:auto">Go to today&rsquo;s board &darr;</a>
+   </article>
+
+   <article class="tw-slide" aria-label="2 of 10">
+    <p class="tw-ey">2 &middot; How a call is made</p>
+    <h3>Five steps, every morning<span class="dot"></span></h3>
+    <div class="tw-grid" style="--c:5">
+     <div class="tw-box"><span class="n">01</span><span class="k">Pull prices</span><span class="t">Live Yes price, best bid and best ask for each market.</span></div>
+     <div class="tw-box"><span class="n">02</span><span class="k">Read the crowd</span><span class="t">Reports from the last 24 hours against the 24 before.</span></div>
+     <div class="tw-box"><span class="n">03</span><span class="k">Clean the counts</span><span class="t">One event per source post, against a 30-day average.</span></div>
+     <div class="tw-box"><span class="n">04</span><span class="k">Check big claims</span><span class="t">Against neutral sources such as UKMTO and CENTCOM.</span></div>
+     <div class="tw-box"><span class="n">05</span><span class="k">Make the call</span><span class="t">Our own probability; a call only where it differs from the price.</span></div>
+    </div>
+   </article>
+
+   <article class="tw-slide" aria-label="3 of 10">
+    <p class="tw-ey">3 &middot; What we track</p>
+    <h3>Short-dated conflict markets where the crowd has eyes<span class="dot"></span></h3>
+    <table class="tw-tbl">
+     <tr><td>US-Iran ceasefire</td><td>Iranian launches, attacks on US assets, ships hit, any US strike landing on Iran</td></tr>
+     <tr><td>Israel strikes Lebanon, daily</td><td>Air and drone strike reports across the south and Beirut</td></tr>
+     <tr><td>Russia targets Kyiv, daily</td><td>Impacts or interceptions over the city, not drones passing through</td></tr>
+     <tr><td>Iran full airspace closure</td><td>NOTAMs, airline suspensions, air defence over Tehran</td></tr>
+     <tr><td>Hormuz, Bab el-Mandeb, Israel x Iran</td><td>Tankers, mines, Yemen shipping attacks, Israeli action in Iran</td></tr>
+    </table>
+   </article>
+
+   <article class="tw-slide" aria-label="4 of 10">
+    <p class="tw-ey">4 &middot; When it updates</p>
+    <h3>Three automated runs, one ledger<span class="dot"></span></h3>
+    <div class="tw-grid">
+     <div class="tw-box"><span class="k">Daily issue</span><span class="n">06:08</span><span class="t">The full board, new calls, every open position re-marked.</span></div>
+     <div class="tw-box"><span class="k">Evening update</span><span class="n">17:35</span><span class="t">Settles what resolved; may add a call on tomorrow&rsquo;s Lebanon or Kyiv line.</span></div>
+     <div class="tw-box"><span class="k">Hourly alert</span><span class="n">:50</span><span class="t">Logs a call at once when fresh reports show something unpriced, then records the price 1 and 6 hours later.</span></div>
+    </div>
+    <p class="tw-p" style="font-size:14px">UK time. Every call from every run goes into the same ledger and is copied to a <a href="https://github.com/michaelmccabe-lang/crowd-signal-record" target="_blank" rel="noopener">public record on GitHub</a>.</p>
+   </article>
+
+   <article class="tw-slide" aria-label="5 of 10">
+    <p class="tw-ey">5 &middot; Reading a market card</p>
+    <h3>Four boxes on every market<span class="dot"></span></h3>
+    <div class="tw-grid" style="--c:4">
+     <div class="tw-box"><span class="k">Polymarket</span><span class="t">The market&rsquo;s price for Yes, read as a probability.</span></div>
+     <div class="tw-box"><span class="k">Crowd Signal</span><span class="t">Our own probability, and how far it sits from the price.</span></div>
+     <div class="tw-box"><span class="k">Why we differ</span><span class="t">One plain sentence on the crowd evidence behind the gap.</span></div>
+     <div class="tw-box"><span class="k">Our model call</span><span class="t">The call, its conviction, and when and at what price it was logged.</span></div>
+    </div>
+    <p class="tw-p" style="font-size:14px">Under each card: indicators for Yes and for No, fixed in advance and marked <b>Firing</b>, <b>Building</b> or <b>Quiet</b>, each linked to the report behind it.</p>
+   </article>
+
+   <article class="tw-slide" aria-label="6 of 10">
+    <p class="tw-ey">6 &middot; The call types</p>
+    <h3>We only call where our probability and the price disagree<span class="dot"></span></h3>
+    <div class="tw-grid" style="--c:5">
+     <div class="tw-box"><span class="call yes">BUY YES</span><span class="t">Clear gap, strong evidence Yes is underpriced.</span></div>
+     <div class="tw-box"><span class="call no">BUY NO</span><span class="t">Clear gap, strong evidence Yes is overpriced.</span></div>
+     <div class="tw-box"><span class="call lyes">LEAN YES</span><span class="t">Same direction, weaker evidence.</span></div>
+     <div class="tw-box"><span class="call lno">LEAN NO</span><span class="t">Same direction, weaker evidence.</span></div>
+     <div class="tw-box"><span class="call none">NO EDGE</span><span class="t">Within 5 points of the price. Scored, never staked.</span></div>
+    </div>
+   </article>
+
+   <article class="tw-slide" aria-label="7 of 10">
+    <p class="tw-ey">7 &middot; Keeping it honest</p>
+    <h3>Four rules behind every issue<span class="dot"></span></h3>
+    <div class="tw-grid" style="--c:4">
+     <div class="tw-box"><span class="k">Never edited</span><span class="t">Price, time and probability are fixed the moment a call is published.</span></div>
+     <div class="tw-box"><span class="k">Claims attributed</span><span class="t">&ldquo;Iran says tankers hit mines&rdquo;, not &ldquo;tankers hit mines&rdquo;, until a neutral source confirms it.</span></div>
+     <div class="tw-box"><span class="k">Independently checked</span><span class="t">Each big claim is marked confirmed, disputed or not confirmed, with the source linked.</span></div>
+     <div class="tw-box"><span class="k">All public</span><span class="t">Every issue and the full ledger are on GitHub.</span></div>
+    </div>
+   </article>
+
+   <article class="tw-slide" aria-label="8 of 10">
+    <p class="tw-ey">8 &middot; How we keep score</p>
+    <h3>The measure that matters: did we beat the price<span class="dot"></span></h3>
+    <div class="tw-grid" style="--c:4">
+     <div class="tw-box"><span class="k">Brier vs market</span><span class="t">Our probabilities scored against what happened, next to the market&rsquo;s. <b>Lower than the market wins.</b></span></div>
+     <div class="tw-box"><span class="k">Hit rate and return</span><span class="t">Share of Buy and Lean calls that went our way, and profit on a flat stake.</span></div>
+     <div class="tw-box"><span class="k">Closing line value</span><span class="t">Did the price move our way between logging and the market&rsquo;s close?</span></div>
+     <div class="tw-box"><span class="k">Tradeable</span><span class="t">Were buyers and sellers within 10 points, so the logged price was real?</span></div>
+    </div>
+    <a class="tw-go" href="#record">See the scores &darr;</a>
+   </article>
+
+   <article class="tw-slide" aria-label="9 of 10">
+    <p class="tw-ey">9 &middot; The paper pot</p>
+    <h3>A notional &pound;10,000 that follows every call<span class="dot"></span></h3>
+    <div class="tw-grid">
+     <div class="tw-box"><span class="k">Stakes</span><span class="t"><b>&pound;200</b> on each Buy call, <b>&pound;100</b> on each Lean, at the logged price plus 1 cent. No Edge stakes nothing.</span></div>
+     <div class="tw-box"><span class="k">Valued honestly</span><span class="t">Open positions are marked at what they could be <b>sold for now</b>, not the midpoint.</span></div>
+     <div class="tw-box"><span class="k">Paper only</span><span class="t">No money is traded. Fees are ignored, and thin markets may not have filled at the logged price.</span></div>
+    </div>
+    <a class="tw-go" href="#pot">See the pot &darr;</a>
+   </article>
+
+   <article class="tw-slide" aria-label="10 of 10">
+    <p class="tw-ey">10 &middot; What would prove it</p>
+    <h3>The milestones of the trial<span class="dot"></span></h3>
+    <div class="tw-grid">
+     <div class="tw-box"><span class="n">10</span><span class="k">settled calls</span><span class="t">A skill range appears, showing whether any edge could be luck.</span></div>
+     <div class="tw-box"><span class="n">20</span><span class="k">settled calls</span><span class="t">A calibration check: do our 70% calls happen about 70% of the time?</span></div>
+     <div class="tw-box"><span class="n">Goal</span><span class="k">beat the price</span><span class="t">A Brier score below the market&rsquo;s, with the whole skill range above zero.</span></div>
+    </div>
+    <a class="tw-go" href="#record">Follow the track record &darr;</a>
+   </article>
+
+  </div>
+  <div class="tw-dots" id="twDots" role="tablist" aria-label="Choose a slide"></div>
+ </div>
+</section>
+<script>
+{const tr=document.getElementById('twTrack'),sl=[...tr.children],dots=document.getElementById('twDots'),pv=document.getElementById('twPrev'),nx=document.getElementById('twNext'),ct=document.getElementById('twCount');
+ let cur=0;
+ sl.forEach((s,i)=>{const b=document.createElement('button');b.className='tw-dot';b.setAttribute('role','tab');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+ const set=i=>{cur=i;ct.textContent=(i+1)+' / '+sl.length;pv.disabled=i===0;nx.disabled=i===sl.length-1;[...dots.children].forEach((d,j)=>{d.classList.toggle('on',j===i);d.setAttribute('aria-selected',j===i)})};
+ const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft,behavior:'smooth'});set(i)};
+ pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+ let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(tr.scrollLeft/(tr.clientWidth+16));if(i!==cur)set(i)},80)});
+ set(0);}
 </script>
 
 <style>
