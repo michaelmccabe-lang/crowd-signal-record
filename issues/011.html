@@ -209,7 +209,7 @@ section,#pot{scroll-margin-top:64px}
     <p class="tw-ey">9 &middot; The paper pot</p>
     <h3>A notional &pound;10,000 that follows every call<span class="dot"></span></h3>
     <div class="tw-grid">
-     <div class="tw-box"><span class="k">Stakes</span><span class="t"><b>&pound;200</b> on each Buy call, <b>&pound;100</b> on each Lean, at the logged price plus 1 cent. No Edge stakes nothing.</span></div>
+     <div class="tw-box"><span class="k">Stakes</span><span class="t"><b>&pound;200</b> on each Buy call, <b>&pound;100</b> on each Lean, at the logged price plus 1 cent. No Edge stakes nothing. From 22 Dec, only calls in a book with bid and ask 10 points apart or less are staked.</span></div>
      <div class="tw-box"><span class="k">Valued honestly</span><span class="t">Open positions are marked at what they could be <b>sold for now</b>, not the midpoint.</span></div>
      <div class="tw-box"><span class="k">Paper only</span><span class="t">No money is traded. Fees are ignored, and thin markets may not have filled at the logged price.</span></div>
     </div>
@@ -222,7 +222,7 @@ section,#pot{scroll-margin-top:64px}
     <div class="tw-grid">
      <div class="tw-box"><span class="n">10</span><span class="k">settled calls</span><span class="t">A skill range appears, showing whether any edge could be luck.</span></div>
      <div class="tw-box"><span class="n">20</span><span class="k">settled calls</span><span class="t">A calibration check: do our 70% calls happen about 70% of the time?</span></div>
-     <div class="tw-box"><span class="n">Goal</span><span class="k">beat the price</span><span class="t">A Brier score below the market&rsquo;s, with the whole skill range above zero.</span></div>
+     <div class="tw-box"><span class="n">Goal</span><span class="k">beat the price</span><span class="t">By 31 January 2027, or at 50 settled calls if later: a Brier score below the market&rsquo;s, with the whole skill range above zero, judged also at the price that could actually be traded.</span></div>
     </div>
     <a class="tw-go" href="#record">Follow the track record &darr;</a>
    </article>
@@ -438,6 +438,63 @@ section,#pot{scroll-margin-top:64px}
    <div class="kp" tabindex="0" data-tip="How sure we can be about the skill figure. If the whole range sits above 0%, the edge is unlikely to be luck. Shown from 10 settled calls."><div class="v" id="c4">&nbsp;</div><div class="l">Skill range, 90% (calls grouped by day)</div></div>
   </div>
   <p class="howscore">Closing line value: how far the Polymarket price moved towards our call between logging and the last price before the market's end date, in points. It counts Buy and Lean calls once their day has passed. Tradeable: calls whose bid and ask were 10 points apart or less when logged; recorded from issue 004. Skill range: the spread of skill against the market when settled calls are resampled by day, so related calls on the same day count together; shown from 10 settled calls.</p>
+  <div id="strict">
+  <style>
+  .pr.sg{grid-template-columns:minmax(0,1.6fr) 64px 70px 100px 120px 150px}
+  @media(max-width:860px){.pr.sg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pr.sg .m{grid-column:1/-1}.pr.sg [data-k]::before{content:attr(data-k);display:block;font:500 10px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}}
+  </style>
+  <h3 class="h3pot">the strict test<span class="dot"></span></h3>
+  <p class="howscore" style="margin-top:4px">Added 21 December 2026. The figures above assume every call was filled at the midpoint price when it was logged. In a thin market that price may not have been on offer. The strict test counts only what could actually have been traded: a Yes call is filled at the best ask, a No call at 100 minus the best bid. Calls logged before issue 004 have no bid or ask recorded, so they are left out rather than estimated.</p>
+  <div class="kpis bri">
+   <div class="kp" tabindex="0" data-tip="Profit on a flat 1 unit stake on every settled Buy and Lean call that has a bid and ask on record, filled at the price you could actually have traded at: the ask for Yes, 100 minus the bid for No."><div class="v" id="s1">&nbsp;</div><div class="l">Return at the tradeable price</div></div>
+   <div class="kp" tabindex="0" data-tip="The same calls at the midpoint price they were logged at, for comparison. The difference is what the spread would have cost."><div class="v" id="s2">&nbsp;</div><div class="l">Same calls at the logged midpoint</div></div>
+   <div class="kp" tabindex="0" data-tip="A notional pot that stakes only calls whose bid and ask were 10 points apart or less when logged, filled at the tradeable price. Open positions are valued at the price they could be sold at now."><div class="v" id="s3">&nbsp;</div><div class="l">Strict pot profit or loss (tradeable calls only)</div></div>
+   <div class="kp" tabindex="0" data-tip="The trial ends on 31 January 2027, or when 50 calls with a model probability have settled if that comes later. It passes only if the whole skill range sits above 0%."><div class="v" id="s4">&nbsp;</div><div class="l">Trial end point: settled calls with a model probability</div></div>
+  </div>
+  <p class="howscore" id="sverdict"></p>
+  <p class="h4pos">By market type</p>
+  <div class="posl" id="sgroups"></div>
+  <p class="howscore">Thin daily lines are the one-day Lebanon and Kyiv markets, where a whole month of lines trades well under $100,000. Liquid lines are everything else, such as the US-Iran ceasefire and Iran airspace markets, which trade millions. Hit rate and returns count Buy and Lean calls; the Brier columns count every settled call with a model probability, No Edge calls included. From 22 December 2026 the paper pot stakes only calls whose bid and ask were 10 points apart or less when logged; wider calls are still logged and scored, but stake nothing.</p>
+  <script>
+  fetch('ledger.json').then(r=>r.json()).then(d=>{
+   const set=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};
+   const sc=d.calls.filter(c=>/^(BUY|LEAN)/.test(c.call)&&c.yes!=null);
+   const isY=c=>c.call.includes('YES'),won=c=>isY(c)===(c.outcome==='YES');
+   const hasBA=c=>c.bid!=null&&c.ask!=null;
+   const cost=c=>isY(c)?c.ask:100-c.bid, mid=c=>isY(c)?c.yes:100-c.yes;
+   const retAt=(c,p)=>won(c)?100/Math.max(p,0.1)-1:-1;
+   const u=v=>(v>=0?'+':'')+v.toFixed(2)+' u';
+   const gbp=v=>(v<0?'-':'+')+'\u00a3'+Math.abs(Math.round(v)).toLocaleString('en-GB');
+   const st=sc.filter(c=>c.outcome&&hasBA(c));
+   set('s1',st.length?u(st.reduce((a,c)=>a+retAt(c,cost(c)),0)):'pending');
+   set('s2',st.length?u(st.reduce((a,c)=>a+retAt(c,mid(c)),0)):'pending');
+   document.getElementById('s1').nextElementSibling.textContent='Return at the tradeable price ('+st.length+' settled call'+(st.length===1?'':'s')+')';
+   const P=d.pot||{stake:{BUY:200,LEAN:100}};
+   const tr=sc.filter(c=>hasBA(c)&&c.ask-c.bid<=10);
+   const pl=tr.reduce((a,c)=>{const s=c.call.startsWith('BUY')?P.stake.BUY:P.stake.LEAN,sh=s/(cost(c)/100);
+    if(c.outcome)return a+(won(c)?sh:0)-s;const m=c.mark!=null?c.mark:c.yes;return a+sh*((isY(c)?m:100-m)/100)-s},0);
+   set('s3',tr.length?gbp(pl):'none yet');
+   document.getElementById('s3').nextElementSibling.textContent='Strict pot profit or loss ('+tr.length+' tradeable call'+(tr.length===1?'':'s')+' of '+sc.filter(hasBA).length+')';
+   const bs=d.calls.filter(c=>c.outcome&&c.model!=null&&c.yes!=null);
+   set('s4',bs.length+' of 50');
+   const o=c=>c.outcome==='YES'?1:0,br=(p,c)=>Math.pow(p/100-o(c),2);
+   const today=(d.updated||'').slice(0,10),end='2027-01-31';
+   const days=Math.max(0,Math.round((Date.parse(end)-Date.parse(today))/864e5));
+   let range='not yet shown (from 10 settled calls)',pass=null;
+   const dys=[...new Set(bs.map(c=>c.resolves))];
+   if(bs.length>=10&&dys.length>=3){let s=12345;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const out=[];
+    for(let i=0;i<2000;i++){let m=0,k=0;for(let j=0;j<dys.length;j++){const dy=dys[Math.floor(rnd()*dys.length)];bs.filter(c=>c.resolves===dy).forEach(c=>{m+=br(c.model,c);k+=br(c.yes,c)})}out.push(k>0?100*(1-m/k):0)}
+    out.sort((x,y)=>x-y);const lo=Math.round(out[100]),hi=Math.round(out[1899]);range=(lo>=0?'+':'')+lo+'% to '+(hi>=0?'+':'')+hi+'%';pass=lo>0}
+   const done=today>=end&&bs.length>=50;
+   set('sverdict',(done?(pass?'Trial complete: passed. ':'Trial complete: not passed. '):'Trial in progress: '+days+' day'+(days===1?'':'s')+' to 31 January 2027 and '+Math.max(0,50-bs.length)+' more settled call'+(50-bs.length===1?'':'s')+' needed. ')+'Skill range now '+range+'. The trial passes only if the whole range sits above 0%'+(pass===true?', which it currently does.':pass===false?', which it does not yet.':'.'));
+   const thin=c=>/^(Israel military action against Lebanon on|Russia targets Kyiv on)/.test(c.market);
+   const row=(name,f)=>{const g=d.calls.filter(f),s=g.filter(c=>/^(BUY|LEAN)/.test(c.call)&&c.yes!=null&&c.outcome),sb=s.filter(hasBA),b=g.filter(c=>c.outcome&&c.model!=null&&c.yes!=null);
+    const mb=b.reduce((a,c)=>a+br(c.model,c),0)/(b.length||1),kb=b.reduce((a,c)=>a+br(c.yes,c),0)/(b.length||1);
+    return `<div class="pr sg"><span class="m">${name}</span><span class="mono" data-k="Settled">${s.length}</span><span class="mono" data-k="Hit rate">${s.length?Math.round(100*s.filter(won).length/s.length)+'%':'n/a'}</span><span class="mono" data-k="Logged price">${s.length?u(s.reduce((a,c)=>a+retAt(c,mid(c)),0)):'n/a'}</span><span class="mono" data-k="Tradeable price">${sb.length?u(sb.reduce((a,c)=>a+retAt(c,cost(c)),0))+' ('+sb.length+')':'n/a'}</span><span class="mono" data-k="Brier, ours vs market">${b.length?mb.toFixed(3)+' vs '+kb.toFixed(3)+' ('+b.length+')':'n/a'}</span></div>`};
+   document.getElementById('sgroups').innerHTML=`<div class="pr sg hd"><span>Market type</span><span>Settled</span><span>Hit rate</span><span>Return, logged price</span><span>Return, tradeable price</span><span>Brier, ours vs market</span></div>`+row('Thin daily lines (Lebanon, Kyiv)',thin)+row('Liquid lines (US-Iran, airspace, others)',c=>!thin(c));
+  }).catch(()=>{});
+  </script>
+  </div>
   <div id="alertrec">
   <h3 class="h3pot">hourly alert calls<span class="dot"></span></h3>
   <p class="howscore" style="margin-top:4px">The hourly check logs a call when fresh crowd reports meet a trigger fixed in advance. From 16 December 2026 it may also log one call on a market line that already has an open call, if it points the other way or the earlier call was No Edge. Nothing is backfilled. These calls count in the totals and the paper pot, and are also shown on their own here to test whether they add anything.</p>
@@ -665,7 +722,8 @@ fetch('ledger.json').then(r=>r.json()).then(d=>{
  document.getElementById('howscore').textContent=d.method;
  const P0=d.pot||{start:10000,stake:{BUY:200,LEAN:100},slip:1,started:'2026-12-12'};
  const gbp=v=>(v<0?'-':'')+'\u00a3'+Math.abs(Math.round(v)).toLocaleString('en-GB');
- const stake=c=>c.call.startsWith('BUY')?P0.stake.BUY:c.call.startsWith('LEAN')?P0.stake.LEAN:0;
+ const wide=c=>P0.max_spread!=null&&P0.spread_rule_from&&c.date>=P0.spread_rule_from&&c.bid!=null&&c.ask!=null&&c.ask-c.bid>P0.max_spread;
+ const stake=c=>wide(c)?0:c.call.startsWith('BUY')?P0.stake.BUY:c.call.startsWith('LEAN')?P0.stake.LEAN:0;
  const isY=c=>c.call.includes('YES');
  const entry=c=>Math.min(99,(isY(c)?c.yes:100-c.yes)+P0.slip);
  const pos=d.calls.filter(c=>stake(c)>0&&c.yes!=null).map(c=>{const st=stake(c),sh=st/(entry(c)/100);
@@ -676,7 +734,7 @@ fetch('ledger.json').then(r=>r.json()).then(d=>{
  const real=pos.filter(x=>x.c.outcome), open=pos.filter(x=>!x.c.outcome);
  const cash=P0.start-pos.reduce((a,x)=>a+x.st,0)+real.reduce((a,x)=>a+x.val,0);
  const potv=cash+open.reduce((a,x)=>a+x.val,0), pnl=potv-P0.start;
- document.getElementById('potintro').textContent=`A notional ${gbp(P0.start)} pot, started ${P0.started.slice(8)} Dec. Every Buy call stakes ${gbp(P0.stake.BUY)} and every Lean call ${gbp(P0.stake.LEAN)} at the logged price plus ${P0.slip} cent for spread. No Edge calls stake nothing. Paper money only: nothing is actually traded.`;
+ document.getElementById('potintro').textContent=`A notional ${gbp(P0.start)} pot, started ${P0.started.slice(8)} Dec. Every Buy call stakes ${gbp(P0.stake.BUY)} and every Lean call ${gbp(P0.stake.LEAN)} at the logged price plus ${P0.slip} cent for spread. No Edge calls stake nothing.${P0.max_spread!=null&&P0.spread_rule_from?` From ${+P0.spread_rule_from.slice(8)} Dec, a call stakes only if its bid and ask were ${P0.max_spread} points apart or less when logged.`:''} Paper money only: nothing is actually traded.`;
  document.getElementById('p1').textContent=gbp(potv);
  const p2=document.getElementById('p2');p2.textContent=(pnl>=0?'+':'')+gbp(pnl);p2.style.color=pnl>0.5?'var(--yes)':pnl<-0.5?'var(--no)':'';
  document.getElementById('p3').textContent=(pnl>=0?'+':'')+(100*pnl/P0.start).toFixed(1)+'%';
