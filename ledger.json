@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T17:45:00Z",
+ "updated": "2026-12-26T06:17:00Z",
  "method": "Each call is logged with the live Polymarket Yes price when the issue goes out and is never edited after that. When a market resolves, the outcome is added. Scored calls are BUY and LEAN calls; NO EDGE and priced-in calls are logged but not scored. Return assumes a flat 1 unit stake at the logged price. Issue 001 was first priced from an older snapshot; its entry prices were re-based once, to the first live pull at 17:10 UTC, before any market settled. From issue 002, every call also logs Crowd Signal's own probability that the market resolves Yes ('model'). Those calls get a Brier score, compared with the Brier score of the market price at the same moment. Issue 001 went out before model probabilities were logged, so it is scored on hit rate and return only; no probability has been added to it after the fact. From 13 December 2026, the Brier score counts every settled call that carries a model probability, No Edge calls included; hit rate, return and the paper pot still count Buy and Lean calls only. From 13 December 2026, open positions are marked at the price they could be sold at, not the midpoint: the best bid for a Yes position and the best ask for a No position. Where the bid and ask are more than 10 points apart, the mark is flagged as soft. From 13 December 2026, two more measures are recorded. Closing price ('close', with 'close_bid' and 'close_ask'): the last Yes price the daily runs pulled before the market's end date; it is updated at each run until the end date passes and never changed after that. Polymarket's price history is not used, so calls whose market ended before this started (001-2, 001-4) have no closing price. Closing line value is how far the price moved towards the call's side between logging and close; it counts Buy and Lean calls once their resolves date has passed. Calls logged from issue 004 onwards also record the best bid and ask at logging ('bid', 'ask'); a call is tradeable if they were 10 points apart or less. Calls logged before that have no bid or ask and are shown as not recorded, never filled in after the fact. From 21 December 2026, a strict test is also shown: returns at the price that could actually have been traded (the best ask for a Yes call, 100 minus the best bid for a No call) for calls with a bid and ask on record, a strict pot that stakes only calls whose bid and ask were 10 points apart or less, and results split into thin daily lines (Lebanon, Kyiv) and liquid lines. The trial ends on 31 January 2027, or when 50 calls with a model probability have settled if that comes later, and passes only if the whole skill range sits above 0%.",
  "calls": [
   {
@@ -120,11 +120,11 @@
    "outcome": null,
    "key": "No closure, NOTAM or Tehran reports; fighting stays south-west",
    "model": 30,
-   "mark": 2.6,
+   "mark": 2.7,
    "pm": "iran-full-airspace-closure-byptptpt-20260625195253028",
-   "close": 2.45,
-   "close_bid": 2.3,
-   "close_ask": 2.6
+   "close": 2.55,
+   "close_bid": 2.4,
+   "close_ask": 2.7
   },
   {
    "id": "002-3",
@@ -484,7 +484,7 @@
    "ask": 74.0,
    "conviction": "Low",
    "resolves": "2026-12-25",
-   "outcome": null,
+   "outcome": "YES",
    "key": "Launch reports at a 30-day high for a third day; still no US strike on Iran",
    "model": 70,
    "base": 74,
@@ -554,11 +554,11 @@
    "key": "Launch reports near the 30-day high; still no US strike on Iran",
    "model": 71,
    "base": 73,
-   "mark": 88.5,
+   "mark": 91.0,
    "pm": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-   "close": 88.5,
-   "close_bid": 88.0,
-   "close_ask": 89.0
+   "close": 91.0,
+   "close_bid": 90.0,
+   "close_ask": 92.0
   },
   {
    "id": "011-1",
@@ -620,11 +620,11 @@
    "key": "Iran says it struck a US Patriot battery in Kuwait after a failed US strike at Jask; launch reports nearly tripled",
    "model": 60,
    "base": 66,
-   "mark": 72.0,
+   "mark": 75.0,
    "pm": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-   "close": 71.5,
-   "close_bid": 71.0,
-   "close_ask": 72.0
+   "close": 74.5,
+   "close_bid": 74.0,
+   "close_ask": 75.0
   },
   {
    "id": "012-2",
@@ -708,7 +708,7 @@
    "key": "Russia agreed a holiday truce for 24 and 25 Dec, per the Kyiv Independent; alerts only overnight; very thin book, not staked",
    "model": 20,
    "base": 30,
-   "mark": 8.0,
+   "mark": 7.0,
    "pm": "will-russia-target-kyiv-on-december-2026",
    "close": 4.5,
    "close_bid": 0,
@@ -752,7 +752,7 @@
    "key": "Christmas Day falls inside the agreed truce; market already prices it",
    "model": 8,
    "base": 12,
-   "mark": 8.0,
+   "mark": 4.0,
    "pm": "will-russia-target-kyiv-on-december-2026",
    "close": 8.0,
    "close_bid": 6.0,
@@ -774,11 +774,11 @@
    "key": "No US strike landing on Iran; launch reports stay high; between the 8 Jan and 31 Jan lines",
    "model": 46,
    "base": 50,
-   "mark": 58.0,
+   "mark": 60.0,
    "pm": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-   "close": 58.0,
-   "close_bid": 57.0,
-   "close_ask": 59.0
+   "close": 60.0,
+   "close_bid": 59.0,
+   "close_ask": 61.0
   },
   {
    "id": "014-1",
@@ -796,11 +796,11 @@
    "key": "No US strike landing on Iran reported; launch reports stay high; the furthest line on the curve",
    "model": 37,
    "base": 40,
-   "mark": 42.5,
+   "mark": 41.0,
    "pm": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-   "close": 42.5,
-   "close_bid": 42.0,
-   "close_ask": 43.0
+   "close": 41.0,
+   "close_bid": 40.0,
+   "close_ask": 42.0
   },
   {
    "id": "015-1",
@@ -819,10 +819,10 @@
    "model": 80,
    "base": 76,
    "pm": "israel-military-action-against-lebanon-on-december-2026",
-   "mark": 83.0,
-   "close": 83.0,
-   "close_bid": 81.0,
-   "close_ask": 85.0
+   "mark": 75.0,
+   "close": 75.0,
+   "close_bid": 59.0,
+   "close_ask": 91.0
   },
   {
    "id": "015-2",
@@ -836,7 +836,7 @@
    "ask": 87.0,
    "conviction": "Low",
    "resolves": "2026-12-26",
-   "outcome": null,
+   "outcome": "YES",
    "key": "Christmas pause ends at 21:01 UTC on 25 Dec, an hour before 26 Dec begins in Kyiv; city quiet since; very thin book",
    "model": 45,
    "base": 42,
@@ -845,6 +845,50 @@
    "close": 52.5,
    "close_bid": 20.0,
    "close_ask": 85.0
+  },
+  {
+   "id": "016-1",
+   "issue": "016",
+   "date": "2026-12-26",
+   "ts": "2026-12-26T06:09:00Z",
+   "market": "Russia targets Kyiv on 27 Dec",
+   "call": "LEAN NO",
+   "yes": 91.45,
+   "bid": 87.1,
+   "ask": 95.8,
+   "conviction": "Low",
+   "resolves": "2026-12-27",
+   "outcome": null,
+   "key": "Truce ended with missiles on Kyiv at 22:05 UTC; 7 Kyiv reports in 24 hours, half the 30-day average; 27 Dec jumped from 48% to 91%",
+   "model": 80,
+   "base": 70,
+   "pm": "will-russia-target-kyiv-on-december-2026",
+   "mark": 91.45,
+   "close": 91.45,
+   "close_bid": 87.1,
+   "close_ask": 95.8
+  },
+  {
+   "id": "016-2",
+   "issue": "016",
+   "date": "2026-12-26",
+   "ts": "2026-12-26T06:09:00Z",
+   "market": "Israel military action against Lebanon on 27 Dec",
+   "call": "NO EDGE",
+   "yes": 87.0,
+   "bid": 80.0,
+   "ask": 94.0,
+   "conviction": "Low",
+   "resolves": "2026-12-27",
+   "outcome": null,
+   "key": "Strikes reported eight days running through 25 Dec; soft book already prices it",
+   "model": 83,
+   "base": 80,
+   "pm": "israel-military-action-against-lebanon-on-december-2026",
+   "mark": 87.0,
+   "close": 87.0,
+   "close_bid": 80.0,
+   "close_ask": 94.0
   }
  ],
  "pot": {
