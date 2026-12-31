@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:45:00Z",
+ "updated": "2026-12-31T06:16:00Z",
  "method": "Each call is logged with the live Polymarket Yes price when the issue goes out and is never edited after that. When a market resolves, the outcome is added. Scored calls are BUY and LEAN calls; NO EDGE and priced-in calls are logged but not scored. Return assumes a flat 1 unit stake at the logged price. Issue 001 was first priced from an older snapshot; its entry prices were re-based once, to the first live pull at 17:10 UTC, before any market settled. From issue 002, every call also logs Crowd Signal's own probability that the market resolves Yes ('model'). Those calls get a Brier score, compared with the Brier score of the market price at the same moment. Issue 001 went out before model probabilities were logged, so it is scored on hit rate and return only; no probability has been added to it after the fact. From 13 December 2026, the Brier score counts every settled call that carries a model probability, No Edge calls included; hit rate, return and the paper pot still count Buy and Lean calls only. From 13 December 2026, open positions are marked at the price they could be sold at, not the midpoint: the best bid for a Yes position and the best ask for a No position. Where the bid and ask are more than 10 points apart, the mark is flagged as soft. From 13 December 2026, two more measures are recorded. Closing price ('close', with 'close_bid' and 'close_ask'): the last Yes price the daily runs pulled before the market's end date; it is updated at each run until the end date passes and never changed after that. Polymarket's price history is not used, so calls whose market ended before this started (001-2, 001-4) have no closing price. Closing line value is how far the price moved towards the call's side between logging and close; it counts Buy and Lean calls once their resolves date has passed. Calls logged from issue 004 onwards also record the best bid and ask at logging ('bid', 'ask'); a call is tradeable if they were 10 points apart or less. Calls logged before that have no bid or ask and are shown as not recorded, never filled in after the fact. From 21 December 2026, a strict test is also shown: returns at the price that could actually have been traded (the best ask for a Yes call, 100 minus the best bid for a No call) for calls with a bid and ask on record, a strict pot that stakes only calls whose bid and ask were 10 points apart or less, and results split into thin daily lines (Lebanon, Kyiv) and liquid lines. The trial ends on 31 January 2027, or when 50 calls with a model probability have settled if that comes later, and passes only if the whole skill range sits above 0%.",
  "calls": [
   {
@@ -122,8 +122,8 @@
    "model": 30,
    "mark": 1.7,
    "pm": "iran-full-airspace-closure-byptptpt-20260625195253028",
-   "close": 1.55,
-   "close_bid": 1.4,
+   "close": 1.45,
+   "close_bid": 1.2,
    "close_ask": 1.7
   },
   {
@@ -554,11 +554,11 @@
    "key": "Launch reports near the 30-day high; still no US strike on Iran",
    "model": 71,
    "base": 73,
-   "mark": 94,
+   "mark": 7.2,
    "pm": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-   "close": 94,
-   "close_bid": 93,
-   "close_ask": 95
+   "close": 7.2,
+   "close_bid": 6.7,
+   "close_ask": 7.7
   },
   {
    "id": "011-1",
@@ -620,11 +620,11 @@
    "key": "Iran says it struck a US Patriot battery in Kuwait after a failed US strike at Jask; launch reports nearly tripled",
    "model": 60,
    "base": 66,
-   "mark": 74,
+   "mark": 36,
    "pm": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-   "close": 73.5,
-   "close_bid": 73,
-   "close_ask": 74
+   "close": 35.5,
+   "close_bid": 35,
+   "close_ask": 36
   },
   {
    "id": "012-2",
@@ -774,11 +774,11 @@
    "key": "No US strike landing on Iran; launch reports stay high; between the 8 Jan and 31 Jan lines",
    "model": 46,
    "base": 50,
-   "mark": 60,
+   "mark": 9,
    "pm": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-   "close": 60,
-   "close_bid": 59,
-   "close_ask": 61
+   "close": 9,
+   "close_bid": 8,
+   "close_ask": 10
   },
   {
    "id": "014-1",
@@ -796,11 +796,11 @@
    "key": "No US strike landing on Iran reported; launch reports stay high; the furthest line on the curve",
    "model": 37,
    "base": 40,
-   "mark": 43.5,
+   "mark": 3.7,
    "pm": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-   "close": 43.5,
-   "close_bid": 43,
-   "close_ask": 44
+   "close": 3.7,
+   "close_bid": 3,
+   "close_ask": 4.4
   },
   {
    "id": "015-1",
@@ -1061,10 +1061,10 @@
    "model": 84,
    "base": 90,
    "pm": "shipping-successfully-targeted-in-hormuz-on-december-2026",
-   "mark": 55,
-   "close": 70.5,
-   "close_bid": 55,
-   "close_ask": 86
+   "mark": 81,
+   "close": 82.5,
+   "close_bid": 81,
+   "close_ask": 84
   },
   {
    "id": "020-2",
@@ -1105,10 +1105,10 @@
    "model": 72,
    "base": 75,
    "pm": "israel-military-action-against-lebanon-on-december-2026",
-   "mark": 80.5,
-   "close": 80.5,
-   "close_bid": 74,
-   "close_ask": 87
+   "mark": 85.5,
+   "close": 85.5,
+   "close_bid": 79,
+   "close_ask": 92
   },
   {
    "id": "020-4",
@@ -1127,10 +1127,32 @@
    "model": 4,
    "base": 8,
    "pm": "will-russia-target-kyiv-on-december-2026",
-   "mark": 5.85,
-   "close": 5.85,
-   "close_bid": 1.1,
-   "close_ask": 10.6
+   "mark": 3.55,
+   "close": 3.55,
+   "close_bid": 2.1,
+   "close_ask": 5
+  },
+  {
+   "id": "021-1",
+   "issue": "021",
+   "date": "2026-12-31",
+   "ts": "2026-12-31T06:09:00Z",
+   "market": "US-Iran effective ceasefire continues through 28 Feb",
+   "call": "LEAN NO",
+   "yes": 17.0,
+   "bid": 15.0,
+   "ask": 19.0,
+   "conviction": "Low",
+   "resolves": "2027-02-28",
+   "outcome": null,
+   "key": "New line, created 30 Dec; the NYT reports US jets repeatedly struck Iranian sites along Hormuz over the past month; Trump weighing major strikes; Iranian launch posts 90, a nine-day high; staked",
+   "model": 10,
+   "base": 18,
+   "mark": 17.0,
+   "pm": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
+   "close": 17.0,
+   "close_bid": 15.0,
+   "close_ask": 19.0
   }
  ],
  "pot": {
