@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:48:00Z",
+ "updated": "2027-01-02T06:40:00Z",
  "method": "Each call is logged with the live Polymarket Yes price when the issue goes out and is never edited after that. When a market resolves, the outcome is added. Scored calls are BUY and LEAN calls; NO EDGE and priced-in calls are logged but not scored. Return assumes a flat 1 unit stake at the logged price. Issue 001 was first priced from an older snapshot; its entry prices were re-based once, to the first live pull at 17:10 UTC, before any market settled. From issue 002, every call also logs Crowd Signal's own probability that the market resolves Yes ('model'). Those calls get a Brier score, compared with the Brier score of the market price at the same moment. Issue 001 went out before model probabilities were logged, so it is scored on hit rate and return only; no probability has been added to it after the fact. From 13 December 2026, the Brier score counts every settled call that carries a model probability, No Edge calls included; hit rate, return and the paper pot still count Buy and Lean calls only. From 13 December 2026, open positions are marked at the price they could be sold at, not the midpoint: the best bid for a Yes position and the best ask for a No position. Where the bid and ask are more than 10 points apart, the mark is flagged as soft. From 13 December 2026, two more measures are recorded. Closing price ('close', with 'close_bid' and 'close_ask'): the last Yes price the daily runs pulled before the market's end date; it is updated at each run until the end date passes and never changed after that. Polymarket's price history is not used, so calls whose market ended before this started (001-2, 001-4) have no closing price. Closing line value is how far the price moved towards the call's side between logging and close; it counts Buy and Lean calls once their resolves date has passed. Calls logged from issue 004 onwards also record the best bid and ask at logging ('bid', 'ask'); a call is tradeable if they were 10 points apart or less. Calls logged before that have no bid or ask and are shown as not recorded, never filled in after the fact. From 21 December 2026, a strict test is also shown: returns at the price that could actually have been traded (the best ask for a Yes call, 100 minus the best bid for a No call) for calls with a bid and ask on record, a strict pot that stakes only calls whose bid and ask were 10 points apart or less, and results split into thin daily lines (Lebanon, Kyiv) and liquid lines. The trial ends on 31 January 2027, or when 50 calls with a model probability have settled if that comes later, and passes only if the whole skill range sits above 0%.",
  "calls": [
   {
@@ -1144,7 +1144,7 @@
    "ask": 19.0,
    "conviction": "Low",
    "resolves": "2027-02-28",
-   "outcome": null,
+   "outcome": "NO",
    "key": "New line, created 30 Dec; the NYT reports US jets repeatedly struck Iranian sites along Hormuz over the past month; Trump weighing major strikes; Iranian launch posts 90, a nine-day high; staked",
    "model": 10,
    "base": 18,
@@ -1171,10 +1171,10 @@
    "model": 83,
    "base": 85,
    "pm": "shipping-successfully-targeted-in-hormuz-on-january-2027",
-   "mark": 76.0,
-   "close": 84.0,
-   "close_bid": 76.0,
-   "close_ask": 92.0
+   "mark": 50.0,
+   "close": 62.5,
+   "close_bid": 50.0,
+   "close_ask": 75.0
   },
   {
    "id": "022-2",
@@ -1188,7 +1188,7 @@
    "ask": 82.0,
    "conviction": "Low",
    "resolves": "2027-01-02",
-   "outcome": null,
+   "outcome": "NO",
    "key": "Explosions reported at Bandar Abbas, Qeshm, Bushehr and Isfahan overnight; CENTCOM officials told the Jerusalem Post there were no US strikes; strict confirmation rules",
    "model": 78,
    "base": 80,
@@ -1215,7 +1215,7 @@
    "model": 89,
    "base": 85,
    "pm": "shipping-successfully-targeted-in-hormuz-on-january-2027",
-   "mark": 93.0,
+   "mark": 30.5,
    "close": 93.0,
    "close_bid": 90.0,
    "close_ask": 96.0
@@ -1232,7 +1232,7 @@
    "ask": 21.0,
    "conviction": "Low",
    "resolves": "2027-01-15",
-   "outcome": null,
+   "outcome": "YES",
    "key": "A flight tracker reported Iranian airspace empty at 23:37 UTC; no NOTAM or closure reported; Israeli source says Israel preparing to resume strikes",
    "model": 22,
    "base": 20,
@@ -1241,6 +1241,50 @@
    "close": 28.0,
    "close_bid": 26.0,
    "close_ask": 30.0
+  },
+  {
+   "id": "023-1",
+   "issue": "023",
+   "date": "2027-01-02",
+   "ts": "2027-01-02T06:09:00Z",
+   "market": "Israel military action against Iraq by 31 Jan",
+   "call": "LEAN YES",
+   "yes": 76.0,
+   "bid": 72.0,
+   "ask": 80.0,
+   "conviction": "Low",
+   "resolves": "2027-01-31",
+   "outcome": null,
+   "key": "Crowd reporters attribute overnight strikes on PMF and Kata'ib Hezbollah sites in Anbar, Jurf al-Nasr and Karbala to US and Israeli jets; PMF says at least 10 killed; no one has claimed them; the IDF calls its Iran campaign prolonged; staked",
+   "model": 82,
+   "base": 70,
+   "mark": 76.0,
+   "close": 76.0,
+   "close_bid": 72.0,
+   "close_ask": 80.0,
+   "pm": "israel-military-action-against-iraq-by-20261201"
+  },
+  {
+   "id": "023-2",
+   "issue": "023",
+   "date": "2027-01-02",
+   "ts": "2027-01-02T06:09:00Z",
+   "market": "Shipping successfully targeted in Hormuz on 3 Jan",
+   "call": "NO EDGE",
+   "yes": 83.0,
+   "bid": 66.0,
+   "ask": 100.0,
+   "conviction": "Low",
+   "resolves": "2027-01-03",
+   "outcome": null,
+   "key": "US-Israeli strikes on Iran under way; IRGC orders tankers away from Gulf terminals; 1 Jan line trading at 30.5% with no confirmed hit that day; very soft book",
+   "model": 80,
+   "base": 72,
+   "mark": 83.0,
+   "close": 83.0,
+   "close_bid": 66.0,
+   "close_ask": 100.0,
+   "pm": "shipping-successfully-targeted-in-hormuz-on-january-2027"
   }
  ],
  "pot": {
